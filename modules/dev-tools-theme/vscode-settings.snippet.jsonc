@@ -1,0 +1,37 @@
+{
+  // Merge into ~/.config/Code/User/settings.json and ~/.config/Cursor/User/settings.json
+  // (Never run plain jq over JSONC files with comments!)
+  "workbench.colorTheme": "Catppuccin Mocha",
+  "workbench.iconTheme": "material-icon-theme",
+  "catppuccin.accentColor": "blue",
+  "workbench.colorCustomizations": {
+    "[Catppuccin Mocha]": {
+      "editor.lineHighlightBackground": "#31324488",
+      "editor.lineHighlightBorder": "#45475a66"
+    }
+  },
+  "editor.fontFamily": "'Sarasa Term SC Nerd', 'JetBrains Mono', Consolas, monospace",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 16,
+  "editor.lineHeight": 1.5,
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.smoothScrolling": true,
+  "editor.cursorSurroundingLines": 5,
+  "editor.stickyScroll.enabled": true,
+  "editor.renderWhitespace": "boundary",
+  "editor.largeFileOptimizations": true,
+  "terminal.integrated.fontFamily": "'Sarasa Term SC Nerd', monospace",
+  "terminal.integrated.gpuAcceleration": "on",
+  "terminal.integrated.minimumContrastRatio": 4.5,
+  "markdown-preview-enhanced.previewTheme": "github-dark.css",
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "C_Cpp.autocomplete": "disabled",
+  "C_Cpp.formatting": "disabled",
+  "clangd.arguments": [
+    "--background-index",
+    "--clang-tidy",
+    "--completion-style=detailed",
+    "--header-insertion=iwyu",
+    "--pch-storage=memory"
+  ]
+}

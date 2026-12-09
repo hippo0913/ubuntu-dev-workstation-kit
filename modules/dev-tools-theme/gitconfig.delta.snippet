@@ -1,0 +1,23 @@
+# Merge into ~/.gitconfig (requires git-delta + ~/.config/delta/catppuccin.gitconfig)
+[core]
+    autocrlf = input
+    pager = delta
+
+[interactive]
+    diffFilter = delta --color-only
+
+[include]
+    path = ~/.config/delta/catppuccin.gitconfig
+
+[delta]
+    features = catppuccin-mocha
+    navigate = true
+    line-numbers = true
+    side-by-side = false
+
+[diff]
+    tool = vimdiff
+    colorMoved = default
+
+[merge]
+    conflictStyle = zdiff3

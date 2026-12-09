@@ -1,0 +1,29 @@
+/* Ubuntu 22.04 (GTK3 Nautilus 42): override translucent Fluent base to opaque
+ * so Blur my Shell opacity matches Nemo without double-transparency stacking. */
+.nautilus-window.background.csd,
+.nautilus-window.background.csd.unified {
+  background-color: #303030;
+}
+
+.nautilus-window.background.csd headerbar.titlebar,
+.nautilus-window.background.csd.unified headerbar.titlebar {
+  background-color: #202020;
+}
+
+.nautilus-window.background.csd headerbar.titlebar:backdrop,
+.nautilus-window.background.csd.unified headerbar.titlebar:backdrop {
+  background-color: #2c2c2c;
+}
+
+.nautilus-window.background.csd placessidebar.sidebar,
+.nautilus-window.background.csd.unified placessidebar.sidebar {
+  background-color: #303030;
+}
+
+.nautilus-window.background.csd notebook > stack,
+.nautilus-window.background.csd .nautilus-list-view,
+.nautilus-window.background.csd .nautilus-canvas-view,
+.nautilus-window.background.csd .nautilus-list-view treeview.view:not(:hover):not(:active):not(:selected),
+.nautilus-window.background.csd notebook scrolledwindow > .view:not(:selected):not(:hover):not(:checked) {
+  background-color: #2b2b2b;
+}

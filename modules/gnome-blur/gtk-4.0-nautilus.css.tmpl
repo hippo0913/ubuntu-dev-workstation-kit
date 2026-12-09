@@ -1,0 +1,27 @@
+@import url("file://__HOME__/.themes/Fluent-round-Dark/gtk-4.0/gtk.css");
+
+/* Ubuntu 24.04 (GTK4 Nautilus 46): override translucent Fluent base to opaque
+ * so Blur my Shell opacity matches Nemo without double-transparency stacking. */
+window.nautilus-window,
+window.nautilus-window.background {
+  background-color: #303030;
+}
+
+window.nautilus-window headerbar {
+  background-color: #202020;
+}
+
+window.nautilus-window headerbar:backdrop {
+  background-color: #2c2c2c;
+}
+
+window.nautilus-window .navigation-sidebar,
+window.nautilus-window .sidebar-pane {
+  background-color: #303030;
+}
+
+window.nautilus-window .nautilus-list-view,
+window.nautilus-window .nautilus-grid-view,
+window.nautilus-window .view:not(:selected):not(:hover):not(:active) {
+  background-color: #2b2b2b;
+}

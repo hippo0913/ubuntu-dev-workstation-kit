@@ -1,0 +1,2 @@
+" Append to ~/.vimrc.custom.plugins (non-invasive vimplus extension)
+Plug 'catppuccin/vim', { 'as': 'catppuccin' }

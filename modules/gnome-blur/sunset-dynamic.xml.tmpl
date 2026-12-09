@@ -1,0 +1,36 @@
+<background>
+  <starttime>
+    <year>2026</year>
+    <month>01</month>
+    <day>01</day>
+    <hour>06</hour>
+    <minute>00</minute>
+    <second>00</second>
+  </starttime>
+
+  <!-- 06:00 - 17:30: Daytime wallpaper (11.5h = 41400s) -->
+  <static>
+    <duration>41400.0</duration>
+    <file>__HOME__/Pictures/Wallpapers/Sunset/sunset-calm-sea.jpg</file>
+  </static>
+
+  <!-- 17:30 - 18:30: Dusk transition (1h = 3600s) -->
+  <transition type="overlay">
+    <duration>3600.0</duration>
+    <from>__HOME__/Pictures/Wallpapers/Sunset/sunset-calm-sea.jpg</from>
+    <to>__HOME__/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg</to>
+  </transition>
+
+  <!-- 18:30 - 05:30: Nighttime wallpaper (11h = 39600s) -->
+  <static>
+    <duration>39600.0</duration>
+    <file>__HOME__/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg</file>
+  </static>
+
+  <!-- 05:30 - 06:00: Dawn transition (0.5h = 1800s) -->
+  <transition type="overlay">
+    <duration>1800.0</duration>
+    <from>__HOME__/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg</from>
+    <to>__HOME__/Pictures/Wallpapers/Sunset/sunset-calm-sea.jpg</to>
+  </transition>
+</background>

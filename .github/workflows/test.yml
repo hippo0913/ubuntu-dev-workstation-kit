@@ -1,0 +1,22 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check shell syntax
+        run: |
+          bash -n apply.sh
+          bash -n modules/gnome-blur/apply-gnome-blur.sh
+          bash -n modules/dev-tools-theme/apply-chrome-theme.sh
+      - name: Run stdlib unit & integration tests
+        run: python3 -m unittest discover -s tests -v
