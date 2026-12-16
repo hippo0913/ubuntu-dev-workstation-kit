@@ -7,7 +7,7 @@
 
 所有模块支持先演练（`--dry-run`）、按需单选（如 `--only vim9-frosted`），每次写入前自动落盘时间戳快照，随时一行 `./apply.sh --restore` 无损回滚。
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [完整 6 篇实战专栏](https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit)
+[English](README.md) · [简体中文](README.zh-CN.md) · [完整 8 篇实战专栏](https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit)
 
 ![Ubuntu 22.04 / 24.04 暗色磨砂玻璃开发工作站全景](docs/assets/00-desktop-hero.webp)
 
@@ -42,6 +42,11 @@
 | ![Nautilus 与 Nemo 透明度统一前后对比](docs/assets/01-nautilus-vs-nemo-before-after.webp) | ![tmux 零插件胶囊状态栏与 git-delta 彩色 diff](docs/assets/06-devtools-tmux-delta.webp) |
 
 ---
+
+## 边界与前置说明
+
+- **零 `sudo`、仅写配置**：`./apply.sh` 只修改 `$HOME` 下的用户层配置文件（写前自动备份、随时 `--restore`），绝不执行 `sudo`，也不会偷偷帮你 `apt install` 系统包。
+- **按模块按需预装**：`gnome-blur` 对应 GNOME + *Blur my Shell* + `Fluent-round-Dark`；`fonts-ime` 对应 `Inter` / `HarmonyOS Sans SC` / `Sarasa Term SC Nerd` 字体与 `fcitx5`；`vim9-frosted` 对应 Vim 9 + `vimplus` + `coc.nvim`；`dev-tools-theme` 对应 `tmux`、`bat`、`fastfetch`、`qt5ct` 与 Chrome。
 
 ## 快速上手
 
@@ -82,11 +87,13 @@ python3 -m unittest discover -s tests -v
 
 ## 延伸阅读
 
-完整 6 篇实测教程（含 GRUB / Plymouth / GDM 启动闭环排坑）与 7 语种版本持续维护在 **[小河马的博客](https://hippo0913.com/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit)**：
+完整 8 篇实测教程（含 GRUB / Plymouth / GDM 启动闭环与 2 篇排障速查）与 8 语种版本持续维护在 **[小河马的博客](https://hippo0913.com/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit)**：
 
 - [Ubuntu 开发工作站搭建实战 · 目录](https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit)
 - [不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器](https://hippo0913.com/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit)
+- [Vim 9 + vimplus 升级与排坑速查](https://hippo0913.com/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit) · [Ubuntu Fcitx5 中文输入法排坑速查](https://hippo0913.com/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit)
 - [配套开源仓库 `agy-multi-session-kit`](https://github.com/hippo0913/agy-multi-session-kit) — Google Antigravity（`agy` CLI）零依赖多会话工程化套件
+- [配套开源仓库 `agent-harness-starter`](https://github.com/hippo0913/agent-harness-starter) — 零依赖 AI 编程代理 4 层工程化硬护栏脚手架
 
 ## License
 

@@ -7,7 +7,7 @@
 
 Every module can be previewed (`--dry-run`), applied selectively (`--only vim9-frosted`), and rolled back cleanly (`--restore`) with automatic timestamped backups—no symlinks into a monolithic dotfiles repo required.
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Full 6-Part Engineering Series](https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/?utm_source=github&utm_medium=readme&utm_campaign=ubuntu-dev-workstation-kit)
+[English](README.md) · [简体中文](README.zh-CN.md) · [Full 8-Part Engineering Series](https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/?utm_source=github&utm_medium=readme&utm_campaign=ubuntu-dev-workstation-kit)
 
 ![Ubuntu 22.04 / 24.04 dark frosted-glass GNOME workstation overview](docs/assets/00-desktop-hero.webp)
 
@@ -44,6 +44,11 @@ Polishing an Ubuntu Linux workstation usually breaks in four predictable places:
 | ![Nautilus vs Nemo before and after opacity fix](docs/assets/01-nautilus-vs-nemo-before-after.webp) | ![Zero-plugin tmux Catppuccin Mocha pill statusline and git-delta](docs/assets/06-devtools-tmux-delta.webp) |
 
 ---
+
+## Scope & Prerequisites
+
+- **Zero `sudo`, config-only**: `./apply.sh` only writes user-level files under `$HOME` (with automatic backups and `--restore`). It never runs `sudo` or installs system packages behind your back.
+- **Per-module prerequisites** (only install what you use): `gnome-blur` expects GNOME + *Blur my Shell* + `Fluent-round-Dark`; `fonts-ime` expects `Inter` / `HarmonyOS Sans SC` / `Sarasa Term SC Nerd` and `fcitx5`; `vim9-frosted` expects Vim 9 + `vimplus` + `coc.nvim`; `dev-tools-theme` targets `tmux`, `bat`, `fastfetch`, `qt5ct`, and Chrome.
 
 ## Quick Start
 
@@ -84,11 +89,13 @@ python3 -m unittest discover -s tests -v
 
 ## Further Reading
 
-Full before/after benchmarks, GNOME 22.04 vs. 24.04 compatibility tables, GRUB/Plymouth/GDM boot-loop polish, and 7-language editions are maintained on **[Hippo's Tech Blog](https://hippo0913.com/en/?utm_source=github&utm_medium=readme&utm_campaign=ubuntu-dev-workstation-kit)**:
+Full before/after benchmarks, GNOME 22.04 vs. 24.04 compatibility tables, GRUB/Plymouth/GDM boot-loop polish, and 8-language editions are maintained on **[Hippo's Tech Blog](https://hippo0913.com/en/?utm_source=github&utm_medium=readme&utm_campaign=ubuntu-dev-workstation-kit)**:
 
 - [Ubuntu Workstation Setup Series Index](https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/?utm_source=github&utm_medium=readme&utm_campaign=ubuntu-dev-workstation-kit)
 - [No Neovim Required: Non-Invasively Turn Classic Vim 9 + vimplus into a Modern Dark Frosted-Glass Editor](https://hippo0913.com/en/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/?utm_source=github&utm_medium=readme&utm_campaign=ubuntu-dev-workstation-kit)
+- [Vim 9 + vimplus Troubleshooting Cheatsheet (Truecolor, CoC & Blur)](https://hippo0913.com/en/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/?utm_source=github&utm_medium=readme&utm_campaign=ubuntu-dev-workstation-kit)
 - [Also check out `agy-multi-session-kit`](https://github.com/hippo0913/agy-multi-session-kit) — Zero-dependency multi-session guardrail toolkit for Google Antigravity (`agy` CLI)
+- [Also check out `agent-harness-starter`](https://github.com/hippo0913/agent-harness-starter) — Zero-dependency 4-layer engineering guardrail harness for AI coding agents
 
 ## License
 
