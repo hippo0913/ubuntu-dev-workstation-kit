@@ -1,0 +1,9 @@
+[Unit]
+Description=Reload GNOME Shell (X11) when memory exceeds threshold while idle/locked
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+Environment=THRESHOLD_MB=1536
+Environment=MIN_IDLE_SEC=300
+ExecStart=%h/.local/bin/gnome-shell-mem-guard.sh

@@ -28,7 +28,7 @@ Polishing an Ubuntu Linux workstation usually breaks in four predictable places:
 
 | Module | What It Ships | Key Engineering Fix | Full Deep-Dive |
 | :--- | :--- | :--- | :--- |
-| **`gnome-blur`** | `modules/gnome-blur/` | Whitelist-only Blur my Shell (`22.04 v47` / `24.04 v78`), opaque GTK3/GTK4 Nautilus CSS fix (unlinks symlinks safely), zero-CPU 24h XML dynamic wallpaper | [Read guide →](https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/?utm_source=github&utm_medium=readme&utm_campaign=ubuntu-dev-workstation-kit) |
+| **`gnome-blur`** | `modules/gnome-blur/` | Whitelist-only Blur my Shell (`22.04 v47` / `24.04 v78`), opaque GTK3/GTK4 Nautilus CSS fix (unlinks symlinks safely), zero-CPU 24h XML dynamic wallpaper, plus optional `--low-gpu` (`hacks-level=1`) & `--enable-mem-guard` (hourly X11 idle/locked SIGTERM leak guard) | [Blur Fix →](https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/?utm_source=github&utm_medium=readme&utm_campaign=ubuntu-dev-workstation-kit) · [Lag & Leak Guard →](https://hippo0913.com/en/2026/04/02/linux-tools/gnome-setup/?utm_source=github&utm_medium=readme&utm_campaign=ubuntu-dev-workstation-kit) |
 | **`fonts-ime`** | `modules/fonts-ime/` | `binding="strong"` fontconfig rules (`Inter` + `HarmonyOS Sans SC` + `Sarasa Term SC Nerd`) with `Noto Color Emoji` bitmap protection + Fcitx5 dark UI config | [Read guide →](https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/?utm_source=github&utm_medium=readme&utm_campaign=ubuntu-dev-workstation-kit) |
 | **`vim9-frosted`** | `modules/vim9-frosted/` | Non-invasive 3-file Vim 9 + `vimplus` upgrade: Catppuccin Mocha translucent canvas + opaque `#1e1e2e` rounded `coc.nvim` floats + native `leadmultispace` + buffer-local `>2MB` guard (`~131ms` cold start) | [Read guide →](https://hippo0913.com/en/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/?utm_source=github&utm_medium=readme&utm_campaign=ubuntu-dev-workstation-kit) |
 | **`dev-tools-theme`** | `modules/dev-tools-theme/` | Zero-plugin Catppuccin Mocha `tmux` pill bar (RGB + undercurl + xclip/OSC 52), `qt5ct` Fluent QSS, safe Chrome Preferences updater (`pgrep` guard + atomic `os.replace` + `--restore`), `bat`/`fastfetch`/VS Code/Cursor/`git-delta`/`fzf` snippets | [Qt5 & Chrome →](https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/?utm_source=github&utm_medium=readme&utm_campaign=ubuntu-dev-workstation-kit) · [tmux & CLI →](https://hippo0913.com/en/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/?utm_source=github&utm_medium=readme&utm_campaign=ubuntu-dev-workstation-kit) |
@@ -67,6 +67,12 @@ cd ubuntu-dev-workstation-kit
 
 # Or apply all 4 modules (add --apply-dconf to also write GNOME/Blur my Shell settings)
 ./apply.sh --apply-dconf
+
+# Visuals vs. performance trade-offs under gnome-blur (Ubuntu 22.04 / X11 + NVIDIA):
+# - Keep full hacks-level=3 frosted glass + add hourly idle/locked memory guard (X11 only):
+./apply.sh --only gnome-blur --apply-dconf --enable-mem-guard
+# - Or halve GPU usage by switching Blur my Shell to hacks-level=1 while keeping app blur:
+./apply.sh --only gnome-blur --apply-dconf --low-gpu
 ```
 
 ### Roll Back Anytime

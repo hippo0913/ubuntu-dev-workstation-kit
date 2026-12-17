@@ -11,29 +11,33 @@ DRY_RUN=0
 MODE="apply"
 RESTORE_DIR=""
 APPLY_DCONF=0
+ENABLE_MEM_GUARD=0
+LOW_GPU=0
 GTK_MODE="auto"
 
 usage() {
   cat <<'EOF'
 Usage:
   ./apply.sh --list
-  ./apply.sh [--dry-run] [--only mod1,mod2] [--gtk3|--gtk4] [--apply-dconf]
+  ./apply.sh [--dry-run] [--only mod1,mod2] [--gtk3|--gtk4] [--apply-dconf] [--low-gpu] [--enable-mem-guard]
   ./apply.sh --restore [backup_dir]
 
 Modules:
-  gnome-blur       GNOME Nautilus/Nemo opaque CSS fix + native XML dynamic wallpaper template
+  gnome-blur       GNOME Nautilus/Nemo opaque CSS fix + native XML dynamic wallpaper (+ optional X11 memory guard)
   fonts-ime        Strong-binding fontconfig (Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd) + Fcitx5
   vim9-frosted     Non-invasive Vim 9 + vimplus Catppuccin Mocha frosted-glass & >2MB largefile guard
   dev-tools-theme  Zero-plugin tmux pill bar, bat, fastfetch, qt5ct, Chrome theme script & editor snippets
 
 Options:
-  --list           List available modules and target paths
-  --dry-run        Preview all file operations without modifying $HOME
-  --only <list>    Comma-separated modules to apply (default: all 4 modules)
-  --gtk3 / --gtk4  Override Ubuntu 22.04 (GTK3) / 24.04 (GTK4) detection for gnome-blur
-  --apply-dconf    Also run modules/gnome-blur/apply-gnome-blur.sh to write gsettings/dconf
-  --restore [dir]  Roll back from latest backup (or a specific backup directory)
-  -h, --help       Show this help message
+  --list              List available modules and target paths
+  --dry-run           Preview all file operations without modifying $HOME
+  --only <list>       Comma-separated modules to apply (default: all 4 modules)
+  --gtk3 / --gtk4     Override Ubuntu 22.04 (GTK3) / 24.04 (GTK4) detection for gnome-blur
+  --apply-dconf       Also run modules/gnome-blur/apply-gnome-blur.sh to write gsettings/dconf
+  --low-gpu           With --apply-dconf (Ubuntu 22.04), use Blur my Shell hacks-level=1 instead of 3 to halve GPU load
+  --enable-mem-guard  Install & enable the hourly X11-only GNOME Shell memory-leak guard timer under gnome-blur
+  --restore [dir]     Roll back from latest backup (or a specific backup directory)
+  -h, --help          Show this help message
 EOF
 }
 
@@ -44,7 +48,8 @@ Available modules:
      - Ubuntu 22.04: ~/.config/gtk-3.0/gtk.css (marked block)
      - Ubuntu 24.04: ~/.config/gtk-4.0/gtk.css (unlinks symlink safely, expands $HOME)
      - ~/.local/share/ubuntu-dev-workstation-kit/sunset-dynamic.xml (expanded template)
-     - Optional (--apply-dconf): modules/gnome-blur/apply-gnome-blur.sh
+     - Optional (--apply-dconf [--low-gpu]): modules/gnome-blur/apply-gnome-blur.sh
+     - Optional (--enable-mem-guard): ~/.local/bin/gnome-shell-mem-guard.sh + systemd user service/timer (X11 only)
   2. fonts-ime
      - ~/.config/fontconfig/fonts.conf
      - ~/.config/fcitx5/config
@@ -90,6 +95,14 @@ while [[ $# -gt 0 ]]; do
       ;;
     --apply-dconf)
       APPLY_DCONF=1
+      shift
+      ;;
+    --low-gpu)
+      LOW_GPU=1
+      shift
+      ;;
+    --enable-mem-guard)
+      ENABLE_MEM_GUARD=1
       shift
       ;;
     --restore)
@@ -151,6 +164,13 @@ for status, dest_str, rel in rows:
             shutil.copy2(src, dest)
         print(f"[restore] Restored original file: {dest}")
 PY
+  if grep -q $'^CREATED\t.*/gnome-shell-mem-guard\.timer\t' "$RESOLVED_DIR/manifest.tsv" 2>/dev/null; then
+    if [[ "${WORKSTATION_KIT_SKIP_SYSTEMCTL:-0}" != "1" ]] && command -v systemctl >/dev/null 2>&1; then
+      systemctl --user disable --now gnome-shell-mem-guard.timer >/dev/null 2>&1 || true
+      systemctl --user daemon-reload >/dev/null 2>&1 || true
+      echo "[restore] Disabled gnome-shell-mem-guard.timer."
+    fi
+  fi
   echo "[restore] Complete."
   exit 0
 fi
@@ -312,13 +332,37 @@ apply_gnome_blur() {
     "$HOME/.local/share/ubuntu-dev-workstation-kit/sunset-dynamic.xml" \
     0644 1
   if [[ "$APPLY_DCONF" -eq 1 ]]; then
-    if [[ "$DRY_RUN" -eq 1 ]]; then
-      bash "$REPO_DIR/modules/gnome-blur/apply-gnome-blur.sh" --dry-run
-    else
-      bash "$REPO_DIR/modules/gnome-blur/apply-gnome-blur.sh"
-    fi
+    local blur_args=()
+    [[ "$DRY_RUN" -eq 1 ]] && blur_args+=("--dry-run")
+    [[ "$LOW_GPU" -eq 1 ]] && blur_args+=("--low-gpu")
+    bash "$REPO_DIR/modules/gnome-blur/apply-gnome-blur.sh" "${blur_args[@]}"
   else
     echo "[info] Skipped gsettings/dconf writes (pass --apply-dconf to apply Blur my Shell & Fluent settings)."
+  fi
+  if [[ "$ENABLE_MEM_GUARD" -eq 1 ]]; then
+    install_file \
+      "$REPO_DIR/modules/gnome-blur/gnome-shell-mem-guard.sh" \
+      "$HOME/.local/bin/gnome-shell-mem-guard.sh" \
+      0755 0
+    install_file \
+      "$REPO_DIR/modules/gnome-blur/gnome-shell-mem-guard.service" \
+      "$HOME/.config/systemd/user/gnome-shell-mem-guard.service" \
+      0644 0
+    install_file \
+      "$REPO_DIR/modules/gnome-blur/gnome-shell-mem-guard.timer" \
+      "$HOME/.config/systemd/user/gnome-shell-mem-guard.timer" \
+      0644 0
+    if [[ "$DRY_RUN" -eq 1 ]]; then
+      echo "[dry-run] systemctl --user daemon-reload && systemctl --user enable --now gnome-shell-mem-guard.timer"
+    elif [[ "${WORKSTATION_KIT_SKIP_SYSTEMCTL:-0}" != "1" ]] && command -v systemctl >/dev/null 2>&1; then
+      if systemctl --user daemon-reload >/dev/null 2>&1 && systemctl --user enable --now gnome-shell-mem-guard.timer >/dev/null 2>&1; then
+        echo "[ok] enabled systemd user timer: gnome-shell-mem-guard.timer (X11 only)"
+      else
+        echo "[info] systemd --user not reachable here; run 'systemctl --user daemon-reload && systemctl --user enable --now gnome-shell-mem-guard.timer' in your desktop session."
+      fi
+    fi
+  else
+    echo "[info] Skipped X11 GNOME Shell memory guard (pass --enable-mem-guard if keeping hacks-level=3 long-term on X11 + NVIDIA)."
   fi
 }
 

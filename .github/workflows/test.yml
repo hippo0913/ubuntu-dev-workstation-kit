@@ -17,6 +17,7 @@ jobs:
         run: |
           bash -n apply.sh
           bash -n modules/gnome-blur/apply-gnome-blur.sh
+          bash -n modules/gnome-blur/gnome-shell-mem-guard.sh
           bash -n modules/dev-tools-theme/apply-chrome-theme.sh
       - name: Run stdlib unit & integration tests
         run: python3 -m unittest discover -s tests -v

@@ -26,7 +26,7 @@
 
 | 模块 | 目录 | 核心内容与排坑解法 | 完整原理解析 |
 | :--- | :--- | :--- | :--- |
-| **`gnome-blur`** | `modules/gnome-blur/` | *Blur my Shell* 精准白名单（自动适配 22.04 v47 / 24.04 v78）、GTK3/GTK4 Nautilus 实底 CSS 修复（安全解绑软链不动主题本体）、零后台 CPU 的 24h XML 昼夜动态壁纸模板 | [查看长文 →](https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit) |
+| **`gnome-blur`** | `modules/gnome-blur/` | *Blur my Shell* 精准白名单（自动适配 22.04 v47 / 24.04 v78）、GTK3/GTK4 Nautilus 实底 CSS 修复（安全解绑软链不动主题本体）、零后台 CPU 的 24h XML 动态壁纸，另附美观/性能可选开关 `--low-gpu`（`hacks-level=1` 省一半 GPU）与 `--enable-mem-guard`（X11 锁屏/空闲无感内存守护） | [毛玻璃排坑 →](https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit) · [卡顿与内存守护 →](https://hippo0913.com/2026/04/02/linux-tools/gnome-setup/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit) |
 | **`fonts-ime`** | `modules/fonts-ime/` | `binding="strong"` 强绑定 `fonts.conf`（`Inter` + `HarmonyOS Sans SC` + `Sarasa Term SC Nerd`，并保护 `Noto Color Emoji` 彩色点阵）+ Fcitx5 暗色主题与热键模板 | [查看长文 →](https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit) |
 | **`vim9-frosted`** | `modules/vim9-frosted/` | 零侵入三文件改造经典 Vim 9 + `vimplus`：Catppuccin Mocha 分层透底、圆角深色实底 `coc.nvim` 浮窗、原生 `leadmultispace` 缩进线与 Buffer 级 `>2MB` 大文件防卡死钩子 | [查看长文 →](https://hippo0913.com/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit) |
 | **`dev-tools-theme`** | `modules/dev-tools-theme/` | 零插件 Catppuccin Mocha `tmux` 胶囊状态栏（真彩 + 波浪线透传 + xclip/OSC 52）、`qt5ct` 圆角 QSS、带进程防覆写门禁与 `--restore` 的 Chrome 暗色脚本，以及 `bat`/`fastfetch`/VS Code/Cursor/`git-delta`/`fzf`/Typora 片段 | [Qt5 与 Chrome →](https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit) · [tmux 与效率链 →](https://hippo0913.com/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/?utm_source=github&utm_medium=readme_zh&utm_campaign=ubuntu-dev-workstation-kit) |
@@ -65,6 +65,12 @@ cd ubuntu-dev-workstation-kit
 
 # 或安装全部 4 个模块（追加 --apply-dconf 同步写入 GNOME / Blur my Shell 参数）
 ./apply.sh --apply-dconf
+
+# gnome-blur 美观与性能取舍（Ubuntu 22.04 / X11 + NVIDIA）：
+# - 保完整毛玻璃（hacks-level=3）+ 开启每小时锁屏/空闲无感内存守护（仅 X11）：
+./apply.sh --only gnome-blur --apply-dconf --enable-mem-guard
+# - 或保留应用模糊同时切到 hacks-level=1，省约一半 GPU 占用：
+./apply.sh --only gnome-blur --apply-dconf --low-gpu
 ```
 
 ### 一键无损回滚

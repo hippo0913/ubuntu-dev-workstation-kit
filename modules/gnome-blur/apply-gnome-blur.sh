@@ -5,9 +5,23 @@ set -euo pipefail
 # Tested on Ubuntu 22.04 LTS (Blur my Shell v47) and Ubuntu 24.04 LTS (Blur my Shell v78)
 
 DRY_RUN=0
-if [[ "${1:-}" == "--dry-run" ]]; then
-  DRY_RUN=1
-fi
+LOW_GPU=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --dry-run)
+      DRY_RUN=1
+      shift
+      ;;
+    --low-gpu)
+      LOW_GPU=1
+      shift
+      ;;
+    *)
+      echo "[ERROR] Unknown argument: $1 (supported: --dry-run, --low-gpu)" >&2
+      exit 1
+      ;;
+  esac
+done
 
 run() {
   if [[ "$DRY_RUN" -eq 1 ]]; then
@@ -71,7 +85,12 @@ else
   # Ubuntu 22.04 (Blur my Shell v47)
   run dconf write "$BMS/applications/opacity" 190
   run dconf write "$BMS/applications/brightness" 1.0
-  run dconf write "$BMS/hacks-level" 3
+  if [[ "$LOW_GPU" -eq 1 ]]; then
+    # Trade-off: hacks-level=1 keeps app blur without DISABLE_CLIPPED_REDRAWS (~50% lower GPU usage)
+    run dconf write "$BMS/hacks-level" 1
+  else
+    run dconf write "$BMS/hacks-level" 3
+  fi
 fi
 
 echo "[gnome-blur] Done. Run 'nautilus -q' to reload file manager styling."
